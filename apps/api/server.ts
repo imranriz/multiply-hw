@@ -6,6 +6,7 @@ import { seedDatabase } from "./db/seed";
 import { trpcServer } from "@hono/trpc-server";
 import { cors } from "hono/cors";
 import { appRouter } from "./routers";
+import { startDriftMonitor } from "./monitor/drift";
 
 export function createServer() {
   const app = new Hono();
@@ -17,6 +18,7 @@ export function createServer() {
 }
 
 await seedDatabase();
+startDriftMonitor();
 
 serve({ fetch: createServer().fetch, port: 4000 });
 console.log("api on http://localhost:4000");

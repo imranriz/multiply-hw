@@ -95,13 +95,14 @@ export function handleQuery(sessionId: string, intent: QueryIntent): ChatReply {
     return target >= 0 ? filters.with(target, chosen) : [...filters, chosen];
   }
 
-  export function handleChoice(sessionId: string, option: ClarificationOption): ChatReply {
-    const session = sessions.get(sessionId);
-    if (!session) return { message: agentMessage("Ask me for some transactions first."), filter: null };
-    return respond(sessionId, session.intent, overrideFilter(session.filters, option));
-  }
+ export function handleChoice(sessionId: string, option: ClarificationOption): ChatReply {
+  const session = sessions.get(sessionId);
+  if (!session) return { message: agentMessage("Ask me for some transactions first."), filter: null };
+  const note = learnFrom(session, option);
+  return withNote(note, respond(sessionId, session.intent, overrideFilter(session.filters, option)));
+}
 
-export function handleCorrection(sessionId: string, session: Session, correction: Correction): ChatReply {
+ export function handleCorrection(sessionId: string, session: Session, correction: Correction): ChatReply {
   const [match] = resolveMentions([{ field: correction.field, text: correction.intendedText }]);
   if (!match?.value) {
     return { message: agentMessage(`I could not find "${correction.intendedText}".`), filter: null };
@@ -113,13 +114,14 @@ export function handleCorrection(sessionId: string, session: Session, correction
 }
 
 export function handleConfirmation(sessionId: string, session: Session, confirmed: boolean): ChatReply {
-  if (confirmed) return { message: agentMessage("Great, keeping that."), filter: null };
+  for (const f of session.filters) {
+    if (f.ruleId) recordOutcome(f.ruleId, confirmed ? "confirmed" : "overridden");
+  }
+    if (confirmed) return { message: agentMessage("Great, keeping that."), filter: null };
   const options = session.filters.flatMap((f) => f.candidates.map((c) => ({
     label: c.value, field: c.field, mentionText: f.mentionText, value: c.value })));
   const text = options.length > 0 ? "Which did you mean?" : "What did you mean instead?";
-   for (const f of session.filters) {
-    if (f.ruleId) recordOutcome(f.ruleId, confirmed ? "confirmed" : "overridden");
-  }
+   
 
   return { message: agentMessage(text, null, options), filter: null };
 }

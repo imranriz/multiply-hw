@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import type { ChatMessage, ClarificationOption, TransactionFilters } from "@multiply/shared";
 import { trpc } from "@/lib/trpc";
+import { useLiveEvents } from "./useLiveEvents";
 
 type Reply = { message: ChatMessage; filter: TransactionFilters | null };
 
@@ -19,6 +20,10 @@ export function useChat(onFilter: (filter: TransactionFilters) => void) {
   function add(message: ChatMessage) {
     setMessages((list) => [...list, message]);
   }
+
+  useLiveEvents((event) => {
+    if (event.type === "agent.insight") add(event.message);
+  });
 
   async function run(userText: string, request: () => Promise<Reply>) {
     add({ id: crypto.randomUUID(), role: "user", text: userText,

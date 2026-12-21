@@ -1,10 +1,12 @@
 import type { ChatMessage, ClarificationOption } from "@multiply/shared";
 import { ClarificationButtons } from "./ClarificationButtons";
 import { InterpretationChip } from "./InterpretationChip";
+import { InsightCard } from "./InsightCard";
 
 export function ChatMessageItem({ message, onChoose }: {
   message: ChatMessage; onChoose: (option: ClarificationOption) => void;
 }) {
+    if (message.role === "insight") return <InsightCard message={message} />;
   const isUser = message.role === "user";
   return (
     <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
