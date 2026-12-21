@@ -8,13 +8,15 @@ import { StatTiles } from "@/components/StatTiles";
 import { TransactionsTable } from "@/components/TransactionsTable";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useTransactions } from "@/hooks/useTransactions";
-
+import { ChatPanel } from "@/components/ChatPanel";
+import { useChat } from "@/hooks/useChat";
 
 export default function DashboardPage() {
-  const [filter] = useState<TransactionFilters>({}); // setFilter comes in Step 9
+  const [filter, setFilter] = useState<TransactionFilters>({});
+  const chat = useChat(setFilter);
   const snapshot = useAnalytics();
   const transactions = useTransactions(filter);
-
+  
   return (
     <main className="mx-auto max-w-7xl space-y-6 p-6">
       <header className="flex items-center justify-between">
@@ -37,7 +39,11 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2"><TransactionsTable transactions={transactions} /></div>
-        <div className="rounded-lg border bg-white p-4 text-gray-400">Chat (Step 9)</div>
+        <div className="space-y-2">
+          <ChatPanel messages={chat.messages} pending={chat.pending}
+            onSend={chat.send} onChoose={chat.choose} />
+          <button onClick={() => setFilter({})} className="text-sm text-indigo-600">Clear filter</button>
+        </div>
       </div>
     </main>
   );

@@ -4,6 +4,7 @@ export const CONFIDENCE_THRESHOLDS = {
   flag: 0.7,           // at or above: run, then ask "Is that right?"
   candidateMin: 0.6,   // scores below this are not shown as options
   ambiguityMargin: 0.1,// top two candidates this close: always ask
+  ambiguousScore: 0.5, // near-tied candidates: forced below flag, so we ask
   learnedBase: 0.85,   // starting trust of a learned rule (flag)
   retireAfterOverrides: 3, // overrides needed before a rule is retired
 } as const;

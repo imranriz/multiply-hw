@@ -1,0 +1,15 @@
+import type { Interpretation } from "@multiply/shared";
+
+const STYLES = {
+  run: "bg-green-50 text-green-800 border-green-200",
+  flag: "bg-amber-50 text-amber-800 border-amber-200",
+  ask: "bg-red-50 text-red-800 border-red-200",
+} as const;
+
+export function InterpretationChip({ interpretation }: { interpretation: Interpretation }) {
+  return (
+    <div className={`mb-1 rounded border px-2 py-1 text-xs ${STYLES[interpretation.action]}`}>
+      {interpretation.summary}
+    </div>
+  );
+}
