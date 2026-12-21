@@ -2,6 +2,7 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { db } from "./db/client";
 import { transactionsTable } from "./db/schema";
+import { seedDatabase } from "./db/seed";
 
 export function createServer() {
   const app = new Hono();
@@ -11,6 +12,8 @@ export function createServer() {
   });
   return app;
 }
+
+await seedDatabase();
 
 serve({ fetch: createServer().fetch, port: 4000 });
 console.log("api on http://localhost:4000");
