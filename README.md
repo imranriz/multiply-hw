@@ -1,11 +1,9 @@
 # Real-time sales analytics with a learning chat agent
 
-A live sales dashboard with a chat box. You can ask for transactions in plain
-English, see how the agent read your question before the results show up,
-correct it when it guesses wrong, and it remembers. It also speaks up on its own
-when a new deal moves the average deal size in a region.
+Live sales dashboard with a chat box. It can answer for transactions in plain
+English, you can correct it when it guesses wrong, and it remembers. It also shows a drift insight when a new deal moves the average deal size in a region.
 
-Demo (74 seconds, captioned): `docs/multiply-demo-captioned.mp4`.
+Demo Video: `docs/multiply-demo-captioned.mp4`.
 
 ## The problem and who it's for
 
@@ -14,17 +12,14 @@ revenue is coming from, who is driving it, and when something changes. Today
 that means filter dropdowns that need exact names, and noticing a shift only if
 they happen to be looking at the right chart.
 
-So the dashboard should:
+So the dashboard would do:
 
 - let them ask the way they talk ("john's deals in the west") instead of
   picking exact values from dropdowns,
-- never show the wrong numbers quietly: if "john" could mean two people, ask,
+- never show the wrong numbers quietly: if "john" could mean two people, it ask,
 - stop asking the same question twice once it has been answered,
 - tell them when a region's deals suddenly look different, without being asked.
 
-This mirrors how Multiply works: grounded data, language learned from the
-customer, a human checkpoint before output is trusted, and monitoring that
-flags what has changed.
 
 ## Setup
 
@@ -104,16 +99,18 @@ I think of the backend as two agents that share one memory and one event bus.
 | Act        | `agent/execute.ts`    | runs the query through a whitelist, never raw SQL                        |
 | Learn      | `agent/memory.ts`     | turns a correction into a rule, then keeps score on whether it holds up  |
 
-The part I care most about is that the agent knows how sure it is, and that
+Agent knows how sure it is, via confidence and that
 the certainty changes with experience. A learned rule starts out "check with
 me" (85%), earns "just do it" (90%+) after a confirmation, and gets retired if
-the user keeps overriding it. Memory that can lose trust is what stops a
+the user keeps overriding it. 
+
+Memory that can lose trust is what stops a
 learning system from confidently repeating its mistakes.
 
 **The monitor agent** (`monitor/drift.ts`) has no user prompt at all. It
 watches every committed transaction, decides with fixed rules whether the
 change matters, and only then asks the LLM to write one sentence. It acts on its
-own, but code decides when, so it can't cry wolf in creative ways.
+own, but code decides when.
 
 The LLM sits on purpose at the edges where language is the problem
 (reading a message, wording an insight). Decisions that need to be right every
@@ -121,7 +118,7 @@ time, and explainable afterwards, stay in code. The eval (`apps/api/evals`) is
 the feedback loop on the language part: 20 labeled queries run through the real
 model after every change.
 
-## Product decisions
+## UI Visitbility
 
 - Show the reading before the results. The chip ("Reading as: Sales Rep =
   John Smith, 85%") sits above the answer, so a wrong guess is visible at a
@@ -138,20 +135,12 @@ model after every change.
 - Tiles stay global, the table follows the filter. The headline numbers
   don't jump around while someone explores one rep's deals.
 
-Product ideas I'd try next:
-
-- An insight with a next step: "Show these deals" or "Compare with last month"
-  as buttons under the alert.
-- "Why did this fire?" on each insight, showing the deal, the window and the
-  rule that passed.
-- Per-user memory ("my John is John Doe") with a team default.
-- Let a manager pick which regions and how sensitive alerts should be.
 
 ## Key decisions and trade-offs
 
 For each choice: what I compared, and why I went the way I did.
 
-### Rules in code vs. letting the LLM decide
+### Rules in code vs. LLM
 
 | Decision                  | If the LLM does it                                     | Code does it (chosen)                        |
 | ------------------------- | ------------------------------------------------------ | -------------------------------------------- |
@@ -175,7 +164,7 @@ easy to see where. An agent loop with tools (search reps, run query, ask user)
 is more flexible, but slower, more expensive and harder to test. Filtering
 transactions isn't open-ended enough to need it.
 
-### When to ask vs. run silently
+### When the chat ask vs. runs automatically
 
 | Action       | When                                              | Example                                 |
 | ------------ | ------------------------------------------------- | --------------------------------------- |
@@ -218,7 +207,7 @@ The metric is average deal size by region, in USD.
 
 | Metric                           | Pro                                                      | Con                                |
 | -------------------------------- | -------------------------------------------------------- | ---------------------------------- |
-| Avg deal size by region (chosen) | a sales manager acts on it; one deal moves it; on screen | skewed by outliers (handled below) |
+| Avg deal size by region - chosen | a sales manager acts on it | skewed by outliers |
 | Total revenue                    | simple                                                   | only ever goes up                  |
 | Revenue share by rep             | shows concentration                                      | less intuitive                     |
 | Region revenue share             | simple                                                   | moves too slowly to demo           |
@@ -266,35 +255,12 @@ next to the "West" region) so there is something to ask about and learn from.
 | Validation   | one shared zod schema per contract           | separate types per layer       | form, API and LLM output are checked by the same schema |
 | Interfaces   | only `EventBus` and `LlmClient`              | repository layer, DI container | the two parts most likely to be swapped                 |
 
-### Where I moved fast and where I slowed down
 
-I moved fast on UI styling (Tailwind), charts (recharts defaults), the seed
-prompt, UI error handling and in-memory chat sessions. I slowed down on money
-handling, the `QueryIntent` schema, the confidence and drift rules, rule
-validation, and publishing events only after a write commits.
-
-## One thing the agent got wrong
-
-The first eval run (`apps/api/evals`) scored 18/20.
-
-- "west region" was flagged instead of run. The LLM passed the mention as
-  "west region", and the extra word "region" made it a partial match (0.85)
-  instead of an exact one.
-- "golden gate deals" found nothing. A partial multi-word name ("golden gate"
-  for "Golden Gate Logistics") didn't match any of the tiers.
-
-The fix: the resolver drops filler words ("region", "deals", "rep" and so on)
-before matching, and a mention whose words all appear in a value now counts as a
-whole-word match. Both cases became unit tests and the eval went to 20/20. I
-rerun the eval after any resolver change, since a fix for one phrasing can
-quietly break another.
-
-## How I built it with Claude
+## Claude Usage
 
 I used Claude Code throughout, in a few distinct roles. While building, it
 worked under a pairing agreement: it proposed one file at a time with the
-reasoning, and I wrote, ran and checked everything. `CLAUDE.md` now holds the
-project guide for future sessions (commands, architecture, rules for changes).
+reasoning, and I wrote, ran and checked everything.
 
 | Phase     | How I used Claude                                                                    | Where my judgment came in                                                                 |
 | --------- | ------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
@@ -303,23 +269,6 @@ project guide for future sessions (commands, architecture, rules for changes).
 | Building  | pair programmer: one file at a time, I ran every command and reported back           | USD only, Haiku for dev, a library RNG over a hand-written one, tiered matching over Fuse |
 | Debugging | read my pulled code, reproduced issues in a real browser, ran checks                 | decided which fixes to keep; lowered drift thresholds after looking at real numbers       |
 | Quality   | wrote the eval, ran Biome, recorded the demo, cleaned up prose                       | rejected changes that passed lint but broke behaviour                                     |
-
-A few moments where the tools were wrong and judgment mattered:
-
-- The drift rules looked right on paper and never fired. With ~125 deals per
-  region, no single deal moves the all-time average by 15%. The fix (a rolling
-  window, lower thresholds) came from logging the real numbers, not from the
-  first design.
-- The eval found what the unit tests missed. "west region" and "golden gate"
-  passed every test I had written and still failed with the real model.
-- An automated lint fix broke the app silently. Biome's `--unsafe` mode
-  removed React effect dependencies; the table stopped updating live and the
-  rules panel started refetching on every render. Typecheck and tests still
-  passed. I caught it by checking behaviour in the browser and put the
-  dependencies back with a comment saying why.
-- Two learning bugs (a button click that never saved the lesson, a "yes"
-  that never raised trust) came out of reading the code end to end rather than
-  trusting that each piece worked on its own.
 
 ## Assumptions and limitations
 
@@ -344,16 +293,4 @@ A few moments where the tools were wrong and judgment mattered:
 - Per-user rules, promoted to global after repeated confirmation.
 - A confirmed-examples table with embeddings for unusual phrasings.
 - Aggregate intents (group by rep, region, month).
-- CUSUM for gradual drift, and stored insights so new tabs see recent ones.
 
-## Where I'd look first in a review
-
-1. `apps/api/agent/resolve.ts` and `confidence.ts`: how a word becomes a value,
-   and how that decides run, flag or ask.
-2. `apps/api/agent/memory.ts`: rule validation, trust and retirement.
-3. `apps/api/monitor/drift.ts`: the alert rules, and the split where code decides
-   and the LLM only writes the sentence.
-4. `apps/api/config.ts`: every threshold in one place, each with its reason.
-5. The event flow: publish after commit in `transactions/service.ts`, one SSE
-   stream in `routers/events.ts`, one shared connection in
-   `apps/web/hooks/useLiveEvents.ts`.
