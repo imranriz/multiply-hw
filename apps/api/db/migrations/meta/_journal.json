@@ -1,0 +1,13 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1797883099566,
+      "tag": "0000_striped_mojo",
+      "breakpoints": true
+    }
+  ]
+}
