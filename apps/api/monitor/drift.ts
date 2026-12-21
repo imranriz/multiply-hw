@@ -41,13 +41,15 @@ export function checkDrift(transaction: Transaction, now = Date.now()): DriftRes
   const before = summarize(prior);
   const after = summarize([transaction.amountMinor, ...prior.slice(0, R.windowSize - 1)]);
   const z = robustZScore(transaction.amountMinor, before);
+  const change = before.mean ? (after.mean - before.mean) / before.mean : 0;
+  console.log(`drift ${transaction.region}: prior ${before.count}, `
+    + `avg ${usd(before.mean)} -> ${usd(after.mean)} (${Math.round(change * 100)}%), z ${z.toFixed(1)}`);
 
   if (!isNoteworthy(before, after, z)) return null;
   const last = lastAlertAt.get(transaction.region) ?? 0;
   if (now - last < R.cooldownMinutes * 60_000) return null;
   lastAlertAt.set(transaction.region, now);
 
-  const change = (after.mean - before.mean) / before.mean;
   return {
     region: transaction.region, transactionId: transaction.id,
     amountMinor: transaction.amountMinor,
