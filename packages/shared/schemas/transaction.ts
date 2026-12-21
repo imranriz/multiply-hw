@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const CurrencyCode = z.enum(["USD", "EUR", "GBP", "CAD"]);
+export const CurrencyCode = z.enum(["USD"]);
 export type CurrencyCode = z.infer<typeof CurrencyCode>;
 
 export const Region = z.enum(["West", "East", "Central", "South"]);
