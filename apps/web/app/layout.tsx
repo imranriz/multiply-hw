@@ -14,7 +14,9 @@ export const metadata: Metadata = {
 	description: "Live sales analytics with a chat agent that learns from corrections",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+// Explicit type: Next's generated LayoutProps only exists after `next dev` runs,
+// so a fresh clone's typecheck would fail without this.
+export default function RootLayout({ children }: { children: React.ReactNode }) {
 	return (
 		<html
 			lang="en"
