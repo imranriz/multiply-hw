@@ -1,0 +1,58 @@
+import { z } from "zod";
+
+export const FilterField = z.enum(["salesRep", "region", "customerName", "currency"]);
+export type FilterField = z.infer<typeof FilterField>;
+
+export const Mention = z.object({
+  field: FilterField,        // LLM's guess, resolve.ts may correct it
+  text: z.string(),          // exactly as the user wrote it: "john", "west"
+});
+export type Mention = z.infer<typeof Mention>;
+
+export const QueryIntentSchema = z.object({
+  mentions: z.array(Mention),
+  dateFrom: z.iso.date().nullable(),
+  dateTo: z.iso.date().nullable(),
+  minAmountUsd: z.number().nullable(),
+  maxAmountUsd: z.number().nullable(),
+  sort: z.enum(["date_desc", "amount_desc", "amount_asc"]).nullable(),
+});
+export type QueryIntent = z.infer<typeof QueryIntentSchema>;
+
+
+export const MatchType = z.enum(["exact", "learned", "fuzzy", "none"]);
+
+export const ResolvedFilter = z.object({
+  field: FilterField,
+  mentionText: z.string(),
+  value: z.string().nullable(),       // null when nothing matched
+  matchType: MatchType,
+  score: z.number().min(0).max(1),
+  candidates: z.array(z.string()),    // runner-ups, used for "ask"
+  ruleId: z.number().int().nullable(),
+});
+export type ResolvedFilter = z.infer<typeof ResolvedFilter>;
+
+export const AgentAction = z.enum(["run", "flag", "ask"]);
+export type AgentAction = z.infer<typeof AgentAction>;
+
+export const Interpretation = z.object({
+  filters: z.array(ResolvedFilter),
+  action: AgentAction,
+  summary: z.string(),                // "Reading as: Region = West"
+});
+export type Interpretation = z.infer<typeof Interpretation>;
+
+export const ClarificationOption = z.object({
+  label: z.string(), field: FilterField,
+  mentionText: z.string(), value: z.string(),
+});
+export type ClarificationOption = z.infer<typeof ClarificationOption>;
+
+export const ChatMessage = z.object({
+  id: z.string(), role: z.enum(["user", "agent", "insight"]),
+  text: z.string(), createdAt: z.iso.datetime(),
+  interpretation: Interpretation.nullable(),
+  options: z.array(ClarificationOption),
+});
+export type ChatMessage = z.infer<typeof ChatMessage>;
