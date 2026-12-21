@@ -1,142 +1,142 @@
 {
-  "reps": [
-    {
-      "name": "John Smith",
-      "region": "West",
-      "medianDealUsd": 42000
-    },
-    {
-      "name": "Maria Lopez",
-      "region": "West",
-      "medianDealUsd": 36500
-    },
-    {
-      "name": "John Doe",
-      "region": "East",
-      "medianDealUsd": 58000
-    },
-    {
-      "name": "Priya Patel",
-      "region": "East",
-      "medianDealUsd": 47250
-    },
-    {
-      "name": "Brian Kowalski",
-      "region": "Central",
-      "medianDealUsd": 29800
-    },
-    {
-      "name": "Samantha Reed",
-      "region": "Central",
-      "medianDealUsd": 63400
-    },
-    {
-      "name": "Carlos Gutierrez",
-      "region": "South",
-      "medianDealUsd": 21500
-    },
-    {
-      "name": "Ashley Thompson",
-      "region": "South",
-      "medianDealUsd": 74900
-    }
-  ],
-  "customers": [
-    {
-      "name": "Cascade Analytics",
-      "region": "West"
-    },
-    {
-      "name": "Pacific Ledger Systems",
-      "region": "West"
-    },
-    {
-      "name": "Silicon Mesa Labs",
-      "region": "West"
-    },
-    {
-      "name": "Redwood Health Partners",
-      "region": "West"
-    },
-    {
-      "name": "Golden Gate Logistics",
-      "region": "West"
-    },
-    {
-      "name": "Sunridge Software",
-      "region": "West"
-    },
-    {
-      "name": "Westfield Corp",
-      "region": "East"
-    },
-    {
-      "name": "Harborview Data Group",
-      "region": "East"
-    },
-    {
-      "name": "Liberty Bay Consulting",
-      "region": "East"
-    },
-    {
-      "name": "Northbrook Capital",
-      "region": "East"
-    },
-    {
-      "name": "Atlantic Crest Pharma",
-      "region": "East"
-    },
-    {
-      "name": "Brighton Cloud Inc",
-      "region": "East"
-    },
-    {
-      "name": "Prairie Peak Foods",
-      "region": "Central"
-    },
-    {
-      "name": "Great Lakes Manufacturing",
-      "region": "Central"
-    },
-    {
-      "name": "Heartland Insurance Co",
-      "region": "Central"
-    },
-    {
-      "name": "Ironwood Energy",
-      "region": "Central"
-    },
-    {
-      "name": "Midwest Dental Network",
-      "region": "Central"
-    },
-    {
-      "name": "Summit Freight Services",
-      "region": "Central"
-    },
-    {
-      "name": "Gulf Coast Petrochemicals",
-      "region": "South"
-    },
-    {
-      "name": "Magnolia Hospitality Group",
-      "region": "South"
-    },
-    {
-      "name": "Peachtree Realty Holdings",
-      "region": "South"
-    },
-    {
-      "name": "Lone Star Aerospace",
-      "region": "South"
-    },
-    {
-      "name": "Palmetto Healthcare Systems",
-      "region": "South"
-    },
-    {
-      "name": "Bayou Marine Supply",
-      "region": "South"
-    }
-  ]
+	"reps": [
+		{
+			"name": "John Smith",
+			"region": "West",
+			"medianDealUsd": 42000
+		},
+		{
+			"name": "Maria Lopez",
+			"region": "West",
+			"medianDealUsd": 36500
+		},
+		{
+			"name": "John Doe",
+			"region": "East",
+			"medianDealUsd": 58000
+		},
+		{
+			"name": "Priya Patel",
+			"region": "East",
+			"medianDealUsd": 47250
+		},
+		{
+			"name": "Brian Kowalski",
+			"region": "Central",
+			"medianDealUsd": 29800
+		},
+		{
+			"name": "Samantha Reed",
+			"region": "Central",
+			"medianDealUsd": 63400
+		},
+		{
+			"name": "Carlos Gutierrez",
+			"region": "South",
+			"medianDealUsd": 21500
+		},
+		{
+			"name": "Ashley Thompson",
+			"region": "South",
+			"medianDealUsd": 74900
+		}
+	],
+	"customers": [
+		{
+			"name": "Cascade Analytics",
+			"region": "West"
+		},
+		{
+			"name": "Pacific Ledger Systems",
+			"region": "West"
+		},
+		{
+			"name": "Silicon Mesa Labs",
+			"region": "West"
+		},
+		{
+			"name": "Redwood Health Partners",
+			"region": "West"
+		},
+		{
+			"name": "Golden Gate Logistics",
+			"region": "West"
+		},
+		{
+			"name": "Sunridge Software",
+			"region": "West"
+		},
+		{
+			"name": "Westfield Corp",
+			"region": "East"
+		},
+		{
+			"name": "Harborview Data Group",
+			"region": "East"
+		},
+		{
+			"name": "Liberty Bay Consulting",
+			"region": "East"
+		},
+		{
+			"name": "Northbrook Capital",
+			"region": "East"
+		},
+		{
+			"name": "Atlantic Crest Pharma",
+			"region": "East"
+		},
+		{
+			"name": "Brighton Cloud Inc",
+			"region": "East"
+		},
+		{
+			"name": "Prairie Peak Foods",
+			"region": "Central"
+		},
+		{
+			"name": "Great Lakes Manufacturing",
+			"region": "Central"
+		},
+		{
+			"name": "Heartland Insurance Co",
+			"region": "Central"
+		},
+		{
+			"name": "Ironwood Energy",
+			"region": "Central"
+		},
+		{
+			"name": "Midwest Dental Network",
+			"region": "Central"
+		},
+		{
+			"name": "Summit Freight Services",
+			"region": "Central"
+		},
+		{
+			"name": "Gulf Coast Petrochemicals",
+			"region": "South"
+		},
+		{
+			"name": "Magnolia Hospitality Group",
+			"region": "South"
+		},
+		{
+			"name": "Peachtree Realty Holdings",
+			"region": "South"
+		},
+		{
+			"name": "Lone Star Aerospace",
+			"region": "South"
+		},
+		{
+			"name": "Palmetto Healthcare Systems",
+			"region": "South"
+		},
+		{
+			"name": "Bayou Marine Supply",
+			"region": "South"
+		}
+	]
 }

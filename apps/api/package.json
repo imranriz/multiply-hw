@@ -1,36 +1,36 @@
 {
-  "name": "@multiply/api",
-  "private": true,
-  "type": "module",
-  "scripts": {
-    "dev": "tsx watch  --env-file=.env server.ts",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests",
-    "eval": "tsx --env-file=.env evals/run.ts"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.23.0",
-    "@hono/node-server": "^2.1.13",
-    "@hono/trpc-server": "^0.4.2",
-    "@multiply/shared": "workspace:*",
-    "@trpc/server": "^11.37.2",
-    "better-sqlite3": "^13.2.0",
-    "d3-random": "^3.0.2",
-    "drizzle-orm": "^0.45.4",
-    "fastest-levenshtein": "^1.0.16",
-    "hono": "^5.0.3",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@types/better-sqlite3": "^9.6.0",
-    "@types/d3-random": "^3.0.4",
-    "@types/node": "^26.6.12",
-    "drizzle-kit": "^0.31.11",
-    "tsx": "^4.23.16",
-    "typescript": "^5.9.3",
-    "vitest": "^5.1.2"
-  },
-  "exports": {
-    "./router": "./routers/index.ts"
-  }
+	"name": "@multiply/api",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"dev": "tsx watch  --env-file=.env server.ts",
+		"typecheck": "tsc --noEmit",
+		"test": "vitest run --passWithNoTests",
+		"eval": "tsx --env-file=.env evals/run.ts"
+	},
+	"dependencies": {
+		"@anthropic-ai/sdk": "^1.23.0",
+		"@hono/node-server": "^2.1.13",
+		"@hono/trpc-server": "^0.4.2",
+		"@multiply/shared": "workspace:*",
+		"@trpc/server": "^11.37.2",
+		"better-sqlite3": "^13.2.0",
+		"d3-random": "^3.0.2",
+		"drizzle-orm": "^0.45.4",
+		"fastest-levenshtein": "^1.0.16",
+		"hono": "^5.0.3",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@types/better-sqlite3": "^9.6.0",
+		"@types/d3-random": "^3.0.4",
+		"@types/node": "^26.6.12",
+		"drizzle-kit": "^0.31.11",
+		"tsx": "^4.23.16",
+		"typescript": "^5.9.3",
+		"vitest": "^5.1.2"
+	},
+	"exports": {
+		"./router": "./routers/index.ts"
+	}
 }

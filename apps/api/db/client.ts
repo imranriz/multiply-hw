@@ -12,4 +12,6 @@ const sqlite = new Database(`${dataDir}app.db`);
 sqlite.pragma("journal_mode = WAL"); // readers don't block the writer
 
 export const db = drizzle(sqlite, { schema });
-migrate(db, { migrationsFolder: fileURLToPath(new URL("./migrations", import.meta.url)) });
+migrate(db, {
+	migrationsFolder: fileURLToPath(new URL("./migrations", import.meta.url)),
+});

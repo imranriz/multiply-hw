@@ -1,13 +1,13 @@
 {
-    "compilerOptions": {
-        "target" : "ES2022",
-        "module": "ESNext",
-        "lib": ["ES2023"],
-        "moduleResolution": "Bundler", 
-        "strict": true,
-        "noUncheckedIndexedAccess": true,
-        "skipLibCheck": true,
-        "esModuleInterop": true,
-        "noEmit": true
-    }
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "ESNext",
+		"lib": ["ES2023"],
+		"moduleResolution": "Bundler",
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		"skipLibCheck": true,
+		"esModuleInterop": true,
+		"noEmit": true
+	}
 }
