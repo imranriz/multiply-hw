@@ -44,4 +44,11 @@ describe("resolveMention", () => {
   it("returns none for unknown text", () => {
     expect(resolve("salesRep", "zzz")).toMatchObject({ value: null, matchType: "none" });
   });
+
+  it("ignores filler words like region", () => {
+    expect(resolve("region", "west region")).toMatchObject({ value: "West", matchType: "exact" });
+  });
+  it("matches a partial multi-word name", () => {
+    expect(resolve("customerName", "golden gate")).toMatchObject({ value: "Golden Gate Logistics" });
+  });
 });

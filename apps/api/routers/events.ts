@@ -1,6 +1,7 @@
 import type { AppEvent } from "@multiply/shared";
 import { currentSnapshot } from "../analytics/service";
 import { eventBus } from "../events/bus";
+import { recentInsights } from "../monitor/drift";
 import { publicProcedure, router } from "./trpc";
 
 export const eventsRouter = router({
@@ -17,6 +18,8 @@ export const eventsRouter = router({
 
     try {
       yield { type: "analytics.updated", snapshot: currentSnapshot() } satisfies AppEvent;
+      // replay recent insights; the client skips ids it already shows
+      for (const insight of recentInsights()) yield insight;
 
       while (!signal?.aborted) {
         if (queue.length === 0) {

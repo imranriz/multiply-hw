@@ -3,7 +3,7 @@ import { DRIFT_RULES as R } from "../config";
 import { db } from "../db/client";
 import { transactionsTable as t } from "../db/schema";
 
-import type { Transaction } from "@multiply/shared";
+import type { AgentInsightEvent, Transaction } from "@multiply/shared";
 
 import { randomUUID } from "node:crypto";
 import { createLlmClient, type LlmClient } from "../llm/client";
@@ -115,16 +115,28 @@ export async function writeInsight(result: DriftResult, llm: LlmClient = createL
   }
 }
 
+// last few insights, replayed on every stream connect so a reconnect
+// (or page reload) does not lose an insight published in the gap
+const recent: AgentInsightEvent[] = [];
+const RECENT_INSIGHTS_KEPT = 5;
+
+export function recentInsights(): AgentInsightEvent[] {
+  return [...recent];
+}
+
 export function startDriftMonitor(): () => void {
   return eventBus.subscribe((event) => {
     if (event.type !== "transaction.created") return;
     const result = checkDrift(event.transaction);
     if (!result) return;
     void writeInsight(result).then((text) => {
-      eventBus.publish({ type: "agent.insight", message: {
+      const insight: AgentInsightEvent = { type: "agent.insight", message: {
         id: randomUUID(), role: "insight", text, createdAt: new Date().toISOString(),
         interpretation: null, options: [],
-      } });
+      } };
+      recent.push(insight);
+      if (recent.length > RECENT_INSIGHTS_KEPT) recent.shift();
+      eventBus.publish(insight);
     });
   });
 }

@@ -22,7 +22,10 @@ export function useChat(onFilter: (filter: TransactionFilters) => void) {
   }
 
   useLiveEvents((event) => {
-    if (event.type === "agent.insight") add(event.message);
+    if (event.type !== "agent.insight") return;
+    // insights are replayed on every reconnect, so skip ones already shown
+    setMessages((list) =>
+      list.some((m) => m.id === event.message.id) ? list : [...list, event.message]);
   });
 
   async function run(userText: string, request: () => Promise<Reply>) {

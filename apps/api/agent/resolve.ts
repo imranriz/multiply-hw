@@ -9,9 +9,12 @@ export type KnownValues = Record<FilterField, string[]>;
 
 const MAX_CANDIDATES = 4; // options shown when we ask
 
+const FILLER = new Set(["region", "deals", "deal", "sales", "rep", "customer", "the"]);
+
 export function normalize(text: string): string {
-  return text.toLowerCase().replace(/'s\b/g, "")   // "john's" -> "john"
-    .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+  return text.toLowerCase().replace(/'s\b/g, "")
+    .replace(/[^a-z0-9 ]/g, " ").split(/\s+/)
+    .filter((w) => w && !FILLER.has(w)).join(" ");
 }
 
 export function similarityScore(mention: string, value: string): number {
@@ -22,7 +25,7 @@ export function similarityScore(mention: string, value: string): number {
 
   const mentionWords = a.split(" ");
   const valueWords = b.split(" ");
-  if (valueWords.includes(a)) return MATCH_SCORES.token;
+  if (mentionWords.every((w) => valueWords.includes(w))) return MATCH_SCORES.token;
   if (valueWords.every((w) => mentionWords.includes(w))) return MATCH_SCORES.contains;
   if (a.length >= 3 && valueWords.some((w) => w.startsWith(a))) return MATCH_SCORES.prefix;
 
