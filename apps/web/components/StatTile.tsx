@@ -2,10 +2,10 @@ export function StatTile({ label, value, hint }: {
   label: string; value: string; hint?: string;
 }) {
   return (
-    <div className="rounded-lg border bg-white p-4">
-      <div className="text-sm text-gray-500">{label}</div>
-      <div className="mt-1 text-2xl font-semibold">{value}</div>
-      {hint && <div className="mt-1 text-xs text-gray-400">{hint}</div>}
+    <div className="card p-5">
+      <div className="text-xs font-medium uppercase tracking-wider text-muted">{label}</div>
+      <div className="mt-2 text-2xl font-semibold tabular-nums">{value}</div>
+      {hint && <div className="mt-1 text-xs text-muted">{hint}</div>}
     </div>
   );
 }

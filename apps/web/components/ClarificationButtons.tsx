@@ -7,7 +7,7 @@ export function ClarificationButtons({ options, onChoose }: {
     <div className="mt-2 flex flex-wrap gap-2">
       {options.map((option) => (
         <button key={`${option.field}:${option.value}`} onClick={() => onChoose(option)}
-          className="rounded-full border border-indigo-300 px-3 py-1 text-xs text-indigo-700 hover:bg-indigo-50">
+          className="rounded-[10px] border border-ink bg-white px-3 py-1 text-xs font-medium text-ink hover:bg-ink hover:text-white">
           {option.label}
         </button>
       ))}

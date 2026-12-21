@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* Multiply look: white surface, near-black ink, slate secondary text, cyan accent.
+   Light only on purpose: dark mode made text unreadable inside white cards. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: #1a1d23;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-surface: #f8fafc;
+  --color-accent: #c9f2f6;
+  --color-accent-strong: #0e7490;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-pragati);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  background-image:
+    linear-gradient(to right, rgb(26 29 35 / 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(26 29 35 / 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.card {
+  @apply rounded-xl border border-line bg-white shadow-sm;
+}
+
+.btn-primary {
+  @apply rounded-[10px] bg-ink px-4 py-2 text-sm font-medium text-white hover:bg-black;
+}
+
+.btn-secondary {
+  @apply rounded-[10px] border border-ink px-4 py-2 text-sm font-medium text-ink hover:bg-surface;
 }

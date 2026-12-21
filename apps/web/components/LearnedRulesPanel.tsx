@@ -16,13 +16,13 @@ export function LearnedRulesPanel({ refreshKey }: { refreshKey: number }) {
 
   if (rules.length === 0) return null;
   return (
-    <div className="rounded-lg border bg-white p-3 text-sm">
-      <h3 className="mb-2 text-gray-500">What the agent learned</h3>
+    <div className="card p-4 text-sm">
+      <h3 className="mb-2 text-xs font-medium uppercase tracking-wider text-muted">What the agent learned</h3>
       <ul className="space-y-1">
         {rules.map((rule) => (
           <li key={rule.id} className={`flex justify-between ${rule.retired ? "opacity-40" : ""}`}>
             <span>"{rule.phrase}" → {rule.value}
-              <span className="ml-2 text-xs text-gray-400">
+              <span className="ml-2 text-xs text-muted">
                 trust {Math.round(rule.trust * 100)}%, used {rule.timesApplied}
                 {rule.retired && ", retired"}
               </span>

@@ -5,11 +5,12 @@ const COLUMNS = ["Date", "Customer", "Amount", "Region", "Sales Rep"];
 
 export function TransactionsTable({ transactions }: { transactions: Transaction[] }) {
   return (
-    <div className="overflow-hidden rounded-lg border bg-white">
+    <div className="card max-h-[40rem] overflow-auto">
       <table className="w-full text-sm">
-        <thead className="bg-gray-50 text-left text-gray-500">
+        <thead className="sticky top-0 bg-surface text-left">
           <tr>{COLUMNS.map((c) => (
-            <th key={c} className={`px-3 py-2 ${c === "Amount" ? "text-right" : ""}`}>{c}</th>
+            <th key={c} className={`px-4 py-3 text-xs font-medium uppercase tracking-wider text-muted
+              ${c === "Amount" ? "text-right" : ""}`}>{c}</th>
           ))}</tr>
         </thead>
         <tbody>
@@ -17,7 +18,7 @@ export function TransactionsTable({ transactions }: { transactions: Transaction[
         </tbody>
       </table>
       {transactions.length === 0 && (
-        <p className="p-6 text-center text-gray-400">No transactions match</p>
+        <p className="p-8 text-center text-muted">No transactions match</p>
       )}
     </div>
   );
