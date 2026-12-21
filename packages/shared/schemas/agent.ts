@@ -19,8 +19,12 @@ export const QueryIntentSchema = z.object({
 });
 export type QueryIntent = z.infer<typeof QueryIntentSchema>;
 
-
 export const MatchType = z.enum(["exact", "learned", "fuzzy", "none"]);
+
+export const Candidate = z.object({
+  field: FilterField, value: z.string(), score: z.number(),
+});
+export type Candidate = z.infer<typeof Candidate>;
 
 export const ResolvedFilter = z.object({
   field: FilterField,
@@ -28,7 +32,7 @@ export const ResolvedFilter = z.object({
   value: z.string().nullable(),       // null when nothing matched
   matchType: MatchType,
   score: z.number().min(0).max(1),
-  candidates: z.array(z.string()),    // runner-ups, used for "ask"
+  candidates: z.array(Candidate),     // best first, used for "ask"
   ruleId: z.number().int().nullable(),
 });
 export type ResolvedFilter = z.infer<typeof ResolvedFilter>;

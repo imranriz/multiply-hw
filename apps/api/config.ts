@@ -1,6 +1,4 @@
 
-import type { CurrencyCode } from "@multiply/shared";
-
 export const CONFIDENCE_THRESHOLDS = {
   run: 0.9,            // at or above: run silently, show the ask
   flag: 0.7,           // at or above: run, then ask "Is that right?"
@@ -18,4 +16,13 @@ export const DRIFT_RULES = {
   minRobustZ: 3,         // new deal must be a clear outlier (median/MAD)
   madScale: 1.4826,      // makes MAD comparable to a std dev
   cooldownMinutes: 10,   // max one alert per region per hour
+} as const;
+
+
+export const MATCH_SCORES = {
+  exact: 1,         // "john smith" = "John Smith": run
+  token: 0.9,       // "sarah" is a whole word of "Sarah Lee": run if unique
+  contains: 0.85,   // "west coast" contains "West": flag
+  prefix: 0.75,     // "westf" starts "Westfield Corp": flag
+  fuzzyWeight: 0.8, // typo similarity is scaled down, never reaches run
 } as const;
