@@ -22,3 +22,13 @@ export type NewTransaction = z.infer<typeof NewTransactionSchema>;
 export const TransactionSchema = NewTransactionSchema.omit({ amount: true })
   .extend({ id: z.number().int(), amountMinor: z.number().int(), createdAt: z.iso.datetime() });
 export type Transaction = z.infer<typeof TransactionSchema>;
+
+
+export const TransactionFiltersSchema = z.object({
+  salesRep: z.string().optional(), region: Region.optional(),
+  customerName: z.string().optional(),
+  dateFrom: z.iso.date().optional(), dateTo: z.iso.date().optional(),
+  minAmountMinor: z.number().int().optional(), maxAmountMinor: z.number().int().optional(),
+  sort: z.enum(["date_desc", "amount_desc", "amount_asc"]).optional(),
+});
+export type TransactionFilters = z.infer<typeof TransactionFiltersSchema>;

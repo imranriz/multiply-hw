@@ -1,17 +1,12 @@
 import { and, asc, desc, eq, gte, lte, type SQL } from "drizzle-orm";
-import { TransactionSchema, type NewTransaction, type Transaction } from "@multiply/shared";
+import { TransactionSchema, type NewTransaction, type Transaction, type TransactionFilters } from "@multiply/shared";
 import { db } from "../db/client";
 import { transactionsTable as t } from "../db/schema";
 import { toMinorUnits } from "../money";
+import { eventBus } from "../events/bus";
+import { currentSnapshot } from "../analytics/service";
 
 const LIST_LIMIT = 200; // no pagination in scope, see README
-
-export type TransactionFilters = {
-  salesRep?: string; region?: string; customerName?: string;
-  dateFrom?: string; dateTo?: string;          // YYYY-MM-DD, inclusive
-  minAmountMinor?: number; maxAmountMinor?: number;
-  sort?: "date_desc" | "amount_desc" | "amount_asc";
-};
 
 export function createTransaction(input: NewTransaction): Transaction {
   const row = db.insert(t).values({
@@ -20,7 +15,13 @@ export function createTransaction(input: NewTransaction): Transaction {
     amountMinor: toMinorUnits(input.amount),
     createdAt: new Date().toISOString(),     // server sets the date
   }).returning().get();
-  return TransactionSchema.parse(row);
+
+  const transaction = TransactionSchema.parse(row);
+  // better-sqlite3 is synchronous: the row is committed at this point
+  // publish to eventBus
+  eventBus.publish({ type: "transaction.created", transaction });
+  eventBus.publish({ type: "analytics.updated", snapshot: currentSnapshot() });
+  return transaction;
 }
 
 export function listTransactions(filters: TransactionFilters = {}): Transaction[] {

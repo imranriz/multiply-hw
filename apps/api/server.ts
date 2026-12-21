@@ -3,13 +3,16 @@ import { Hono } from "hono";
 import { db } from "./db/client";
 import { transactionsTable } from "./db/schema";
 import { seedDatabase } from "./db/seed";
+import { trpcServer } from "@hono/trpc-server";
+import { cors } from "hono/cors";
+import { appRouter } from "./routers";
 
 export function createServer() {
   const app = new Hono();
-  app.get("/health", async (c) => {
-    const transactions = await db.$count(transactionsTable);
-    return c.json({ ok: true, transactions });
-  });
+  app.use("/trpc/*", cors({ origin: "http://localhost:3000" }));
+  app.use("/trpc/*", trpcServer({ router: appRouter }));
+  app.get("/health", async (c) =>
+    c.json({ ok: true, transactions: await db.$count(transactionsTable) }));
   return app;
 }
 
