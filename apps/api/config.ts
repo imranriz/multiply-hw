@@ -7,6 +7,8 @@ export const CONFIDENCE_THRESHOLDS = {
   ambiguousScore: 0.5, // near-tied candidates: forced below flag, so we ask
   learnedBase: 0.85,   // starting trust of a learned rule (flag)
   retireAfterOverrides: 3, // overrides needed before a rule is retired
+  trustPerConfirm: 0.05,  // one confirm: 0.85 -> 0.90, rule runs silently
+  trustPerOverride: 0.15, // one override drops it to ask range fast
 } as const;
 
 export const DRIFT_RULES = {

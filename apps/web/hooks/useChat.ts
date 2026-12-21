@@ -1,14 +1,20 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ChatMessage, ClarificationOption, TransactionFilters } from "@multiply/shared";
 import { trpc } from "@/lib/trpc";
 
 type Reply = { message: ChatMessage; filter: TransactionFilters | null };
 
 export function useChat(onFilter: (filter: TransactionFilters) => void) {
-  const [sessionId] = useState(() => crypto.randomUUID());
+  const sessionRef = useRef<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [pending, setPending] = useState(false);
+
+  // created on first send (browser only), then reused for this tab
+  function sessionId(): string {
+    sessionRef.current ??= crypto.randomUUID();
+    return sessionRef.current;
+  }
 
   function add(message: ChatMessage) {
     setMessages((list) => [...list, message]);
@@ -28,9 +34,9 @@ export function useChat(onFilter: (filter: TransactionFilters) => void) {
   }
 
   const send = (text: string) =>
-    run(text, () => trpc.chat.send.mutate({ text, sessionId }));
+    run(text, () => trpc.chat.send.mutate({ text, sessionId: sessionId() }));
   const choose = (option: ClarificationOption) =>
-    run(option.label, () => trpc.chat.choose.mutate({ option, sessionId }));
+    run(option.label, () => trpc.chat.choose.mutate({ option, sessionId: sessionId() }));
 
   return { messages, pending, send, choose, add };
 }

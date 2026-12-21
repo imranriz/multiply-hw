@@ -9,7 +9,7 @@ export type KnownValues = Record<FilterField, string[]>;
 
 const MAX_CANDIDATES = 4; // options shown when we ask
 
-function normalize(text: string): string {
+export function normalize(text: string): string {
   return text.toLowerCase().replace(/'s\b/g, "")   // "john's" -> "john"
     .replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
 }
@@ -48,14 +48,29 @@ export function findCandidates(text: string, field: FilterField, known: KnownVal
     .sort((a, b) => b.score - a.score);
 }
 
-export function resolveMention(mention: Mention, known: KnownValues): ResolvedFilter {
+export function resolveMention(mention: Mention, known: KnownValues,
+  lookupRule: RuleLookup = noRules): ResolvedFilter {
+  // 1. learned rule wins, if it still points at a real value
+  const rule = lookupRule(mention.text, mention.field);
+  if (rule && known[mention.field].includes(rule.value)) {
+    return {
+      field: mention.field, mentionText: mention.text, value: rule.value,
+      matchType: "learned", score: rule.trust,
+      candidates: [{ field: mention.field, value: rule.value, score: rule.trust }],
+      ruleId: rule.id,
+    };
+  }
+
+  // 2. fuzzy match in the guessed field
   let candidates = findCandidates(mention.text, mention.field, known);
+
+  // 3. weak there: the LLM may have guessed the field wrong, search all
   if ((candidates[0]?.score ?? 0) < CONFIDENCE_THRESHOLDS.run) {
-    // weak in the guessed field: the LLM may have guessed the field wrong
     candidates = FilterField.options
       .flatMap((field) => findCandidates(mention.text, field, known))
       .sort((a, b) => b.score - a.score);
   }
+
   const best = candidates[0];
   return {
     field: best?.field ?? mention.field,
@@ -64,10 +79,21 @@ export function resolveMention(mention: Mention, known: KnownValues): ResolvedFi
     matchType: !best ? "none" : best.score === MATCH_SCORES.exact ? "exact" : "fuzzy",
     score: best?.score ?? 0,
     candidates: candidates.slice(0, MAX_CANDIDATES),
-    ruleId: null, // learned rules plug in here in Step 10
+    ruleId: null,
   };
 }
 
-export function resolveMentions(mentions: Mention[], known = loadKnownValues()): ResolvedFilter[] {
-  return mentions.map((mention) => resolveMention(mention, known));
+
+
+export type RuleLookup = (phrase: string, field: FilterField) =>
+  { id: number; value: string; trust: number } | null;
+const noRules: RuleLookup = () => null;
+
+
+export function resolveMentions(mentions: Mention[], known = loadKnownValues(),
+  lookupRule: RuleLookup = noRules): ResolvedFilter[] {
+  return mentions.map((mention) => resolveMention(mention, known, lookupRule));
 }
+
+
+

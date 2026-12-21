@@ -2,6 +2,7 @@
 import { z } from "zod";
 import { FilterField, QueryIntentSchema } from "@multiply/shared";
 import { createLlmClient, type LlmClient } from "../llm/client";
+import type { LearnedRule } from "./memory";
 
 const ParsedMessageSchema = z.object({
   kind: z.enum(["query", "correction", "confirmation"]),
@@ -16,7 +17,7 @@ const ParsedMessageSchema = z.object({
 });
 export type ParsedMessage = z.infer<typeof ParsedMessageSchema>;
 
-export type TermRule = { phrase: string; value: string };
+export type TermRule = Pick<LearnedRule, "phrase" | "value">;
 
 export function buildParsePrompt(termRules: TermRule[]): string {
   const terms = termRules.map((r) => `- "${r.phrase}" means: ${r.value}`).join("\n");

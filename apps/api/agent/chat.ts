@@ -8,7 +8,7 @@ import { executeIntent } from "./execute";
 
 import { parseMessage, type ParsedMessage } from "./parse";
 import { resolveMentions } from "./resolve";
-
+import { listLearnedRules, lookupRule, recordOutcome, saveLesson } from "./memory";
 
 export type ChatReply = { message: ChatMessage; filter: TransactionFilters | null };
 
@@ -52,7 +52,7 @@ export async function handleChatMessage(text: string, sessionId: string): Promis
   try {
     parsed = await parseMessage(text, {
       previousSummary: session?.summary ?? null,
-      termRules: [], // learned term rules plug in here in Step 10
+      termRules: listLearnedRules().filter((r) => r.kind === "term" && !r.retired),
     });
   } catch (error) {
     console.error("parse failed", error);
@@ -75,7 +75,8 @@ export async function handleChatMessage(text: string, sessionId: string): Promis
 }
 
 export function handleQuery(sessionId: string, intent: QueryIntent): ChatReply {
-  const filters = resolveMentions(intent.mentions);
+  const filters = resolveMentions(intent.mentions, undefined, lookupRule);
+  for (const f of filters) if (f.ruleId) recordOutcome(f.ruleId, "applied");
   return respond(sessionId, intent, filters);
 }
 
@@ -106,7 +107,8 @@ export function handleCorrection(sessionId: string, session: Session, correction
   }
   const option = { label: match.value, field: match.field,
     mentionText: correction.mentionText, value: match.value };
-  return respond(sessionId, session.intent, overrideFilter(session.filters, option));
+ const note = learnFrom(session, option);
+  return withNote(note, respond(sessionId, session.intent, overrideFilter(session.filters, option)));
 }
 
 export function handleConfirmation(sessionId: string, session: Session, confirmed: boolean): ChatReply {
@@ -114,5 +116,25 @@ export function handleConfirmation(sessionId: string, session: Session, confirme
   const options = session.filters.flatMap((f) => f.candidates.map((c) => ({
     label: c.value, field: c.field, mentionText: f.mentionText, value: c.value })));
   const text = options.length > 0 ? "Which did you mean?" : "What did you mean instead?";
+   for (const f of session.filters) {
+    if (f.ruleId) recordOutcome(f.ruleId, confirmed ? "confirmed" : "overridden");
+  }
+
   return { message: agentMessage(text, null, options), filter: null };
+}
+
+
+function learnFrom(session: Session, option: ClarificationOption): string {
+  const replaced = session.filters.find((f) =>
+    f.mentionText.toLowerCase() === option.mentionText.toLowerCase());
+  if (replaced?.ruleId && replaced.value !== option.value) {
+    recordOutcome(replaced.ruleId, "overridden"); // the learned rule was wrong
+  }
+  const saved = saveLesson({ kind: "alias", field: option.field,
+    phrase: option.mentionText, value: option.value });
+  return saved.ok ? `Got it, "${option.mentionText}" means ${option.value}. ` : "";
+}
+
+function withNote(note: string, reply: ChatReply): ChatReply {
+  return { ...reply, message: { ...reply.message, text: note + reply.message.text } };
 }

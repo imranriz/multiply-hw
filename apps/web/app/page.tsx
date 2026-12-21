@@ -9,6 +9,7 @@ import { TransactionsTable } from "@/components/TransactionsTable";
 import { useAnalytics } from "@/hooks/useAnalytics";
 import { useTransactions } from "@/hooks/useTransactions";
 import { ChatPanel } from "@/components/ChatPanel";
+import { LearnedRulesPanel } from "@/components/LearnedRulesPanel";
 import { useChat } from "@/hooks/useChat";
 
 export default function DashboardPage() {
@@ -43,6 +44,7 @@ export default function DashboardPage() {
           <ChatPanel messages={chat.messages} pending={chat.pending}
             onSend={chat.send} onChoose={chat.choose} />
           <button onClick={() => setFilter({})} className="text-sm text-indigo-600">Clear filter</button>
+           <LearnedRulesPanel refreshKey={chat.messages.length} />
         </div>
       </div>
     </main>
