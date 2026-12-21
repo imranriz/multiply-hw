@@ -1,3 +1,9 @@
+/**
+ * LLM client: one thin wrapper around the provider, used in exactly three places
+ * (agent/parse.ts, monitor/drift.ts writeInsight, db/seed.ts).
+ * LlmClient is an interface so tests and evals can pass a fake, and the provider
+ * can change without touching callers. Set LLM_MODEL to switch models.
+ */
 import Anthropic from "@anthropic-ai/sdk";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";

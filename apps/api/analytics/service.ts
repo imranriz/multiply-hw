@@ -1,3 +1,10 @@
+/**
+ * Analytics: computed on the server only, as one AnalyticsSnapshot that is
+ * pushed to every client after each write (and on connect).
+ * The math functions take rows as input, so analytics.test.ts checks them with
+ * a fixture and no DB. In-memory aggregation is fine at this size; SQL
+ * GROUP BY is the scale path (see README).
+ */
 import {
 	type AnalyticsSnapshot,
 	type DailyRevenue,

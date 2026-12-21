@@ -1,3 +1,20 @@
+/**
+ * Drift monitor. Metric: average deal size by region (USD).
+ *
+ * Why this metric: deal size is what sales leaders watch, it moves on a single
+ * transaction, and splitting by region gives a fair baseline for each team.
+ *
+ * Noteworthy only if ALL rules pass (thresholds in config.ts DRIFT_RULES):
+ *   - enough history     at least minPriorDeals earlier deals in the region
+ *   - big average move   window average shifts by at least minAverageChange
+ *   - clear outlier      robust z-score (median and MAD) at least minRobustZ
+ *   - not repetitive     no alert for that region within the cooldown
+ * Median and MAD are used instead of mean and std dev so one old giant deal
+ * cannot distort what "normal" looks like.
+ *
+ * Code decides; the LLM only rewrites the sentence. If the LLM fails, a code
+ * template is used, so an alert is never lost.
+ */
 import { randomUUID } from "node:crypto";
 import type { AgentInsightEvent, Transaction } from "@multiply/shared";
 import { and, desc, eq, ne } from "drizzle-orm";

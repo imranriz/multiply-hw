@@ -1,3 +1,9 @@
+/**
+ * Event bus: the single path for real-time updates.
+ * Services publish AFTER their write commits; the SSE router and the drift
+ * monitor subscribe. EventBus is an interface so the in-memory version can be
+ * swapped for Redis or Postgres pub/sub when there is more than one server.
+ */
 import type { AppEvent } from "@multiply/shared";
 
 type Handler = (event: AppEvent) => void;

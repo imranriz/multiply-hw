@@ -1,3 +1,8 @@
+/**
+ * Shows how the agent read the question, before the results: the reading,
+ * a colour for the action (green run, amber flag, red ask) and the confidence
+ * of the weakest filter.
+ */
 import type { Interpretation } from "@multiply/shared";
 
 const STYLES = {

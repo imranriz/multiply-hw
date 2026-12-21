@@ -1,3 +1,8 @@
+/**
+ * Transactions service: create and list. Talks to the DB directly (no
+ * repository layer). createTransaction publishes events only after the
+ * insert has committed, so clients never see a row that does not exist.
+ */
 import {
 	type NewTransaction,
 	type Transaction,

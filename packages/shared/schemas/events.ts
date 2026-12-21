@@ -1,3 +1,4 @@
+// Everything the server pushes over the live stream, as one discriminated union.
 import { z } from "zod";
 import { ChatMessage } from "./agent";
 import { AnalyticsSnapshotSchema } from "./analytics";

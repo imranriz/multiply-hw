@@ -1,3 +1,8 @@
+/**
+ * Execute: maps a parsed intent plus resolved values to a typed DB filter and
+ * runs it. The LLM never writes SQL; it only ever reaches the database through
+ * this whitelist of fields.
+ */
 import {
 	type QueryIntent,
 	Region,

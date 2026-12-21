@@ -1,4 +1,10 @@
 "use client";
+/**
+ * Chat state for one tab: messages, a pending flag, and a session id so the
+ * server can link "no, I meant John Smith" to the previous question.
+ * The agent's filter is handed to the page (onFilter), which drives the table.
+ * Drift insights arrive over the live stream and join the same message list.
+ */
 import type { ChatMessage, ClarificationOption, TransactionFilters } from "@multiply/shared";
 import { useRef, useState } from "react";
 import { trpc } from "@/lib/trpc";

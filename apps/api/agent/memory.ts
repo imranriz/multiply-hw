@@ -1,3 +1,11 @@
+/**
+ * Learned memory: one table of rules ("john" means John Smith) with usage stats.
+ *
+ * - A rule may only point at a value that exists in the data (validateLesson).
+ * - Trust starts at "flag" level, rises with each confirm, falls with each
+ *   override. Enough overrides retire the rule, so bad lessons fade out.
+ * - Plain SQL rows, no embeddings: easy to inspect, list and delete in the UI.
+ */
 import type { FilterField } from "@multiply/shared";
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { CONFIDENCE_THRESHOLDS as T } from "../config";

@@ -1,3 +1,14 @@
+/**
+ * Confidence policy: decides when the agent runs silently, runs and checks,
+ * or stops and asks. Pure functions over resolved filters, so the policy is
+ * unit tested (confidence.test.ts) and tuned only through config.ts.
+ *
+ *   run  (>= 0.9)  show results, chip only
+ *   flag (>= 0.7)  show results, then "Is that right?"
+ *   ask  (< 0.7)   show options, run nothing
+ *
+ * Two near-equal candidates always ask, however high each one scores.
+ */
 import type { AgentAction, ResolvedFilter } from "@multiply/shared";
 import { CONFIDENCE_THRESHOLDS as T } from "../config";
 
@@ -19,6 +30,7 @@ export function scoreFilter(filter: ResolvedFilter): number {
 	return filter.score;
 }
 
+// The weakest filter decides: one shaky filter makes the whole query shaky.
 export function decideAction(filters: ResolvedFilter[]): AgentAction {
 	if (filters.length === 0) return "run"; // e.g. "show all deals"
 	const weakest = Math.min(...filters.map(scoreFilter));

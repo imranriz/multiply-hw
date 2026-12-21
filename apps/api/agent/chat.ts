@@ -1,3 +1,15 @@
+/**
+ * Chat orchestrator: the only file that knows the order of the agent's steps.
+ *
+ * Every message goes through a fixed pipeline, not an autonomous loop:
+ *   1. parse      (LLM)  text -> query | correction | confirmation
+ *   2. resolve    (code) mentions -> real values from the data or learned rules
+ *   3. confidence (code) weakest filter decides: run | flag | ask
+ *   4. execute    (code) filters -> rows (skipped on "ask")
+ *   5. learn      (code) choices and corrections become rules in memory.ts
+ *
+ * Keeping the LLM to step 1 makes every decision testable and explainable.
+ */
 import { randomUUID } from "node:crypto";
 import type {
 	ChatMessage,

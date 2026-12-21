@@ -1,3 +1,7 @@
+/**
+ * SQLite connection (file in apps/api/data/, gitignored). Migrations run on
+ * first import, so a fresh clone works with a single `pnpm dev`.
+ */
 import { mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import Database from "better-sqlite3";

@@ -1,3 +1,8 @@
+/**
+ * Database schema: two tables.
+ *   transactions   the sales data (money in integer cents)
+ *   learned_rules  what the chat agent has learned from corrections
+ */
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 
 export const transactionsTable = sqliteTable(

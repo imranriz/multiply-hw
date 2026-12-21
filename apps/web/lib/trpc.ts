@@ -1,3 +1,4 @@
+// Typed API client. Subscriptions go over SSE, everything else over batched HTTP.
 import type { AppRouter } from "@multiply/api/router";
 import { createTRPCClient, httpBatchLink, httpSubscriptionLink, splitLink } from "@trpc/client";
 

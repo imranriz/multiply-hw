@@ -11,7 +11,7 @@ const pragati = Pragati_Narrow({
 
 export const metadata: Metadata = {
 	title: "Multiply Sales Dashboard",
-	description: "Real-time sales analytics with a learning chat agent",
+	description: "Live sales analytics with a chat agent that learns from corrections",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

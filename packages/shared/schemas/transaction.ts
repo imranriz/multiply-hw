@@ -1,3 +1,8 @@
+/**
+ * Transaction schemas: one zod definition validates the form in the browser,
+ * the API input, and the rows read back from the DB.
+ * Users type dollars (amount); storage uses integer cents (amountMinor).
+ */
 import { z } from "zod";
 
 export const CurrencyCode = z.enum(["USD"]);

@@ -1,3 +1,7 @@
+/**
+ * API entry point: Hono + tRPC on port 4000.
+ * Boot order: seed (first run only), start the drift monitor, then serve.
+ */
 import { serve } from "@hono/node-server";
 import { trpcServer } from "@hono/trpc-server";
 import { Hono } from "hono";

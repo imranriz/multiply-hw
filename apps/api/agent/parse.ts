@@ -1,3 +1,8 @@
+/**
+ * Parse: the agent's only LLM step. Classifies the message and copies the
+ * user's words into typed mentions, validated by a zod schema (structured
+ * output). It never chooses database values; resolve.ts does that in code.
+ */
 import { FilterField, QueryIntentSchema } from "@multiply/shared";
 import { z } from "zod";
 import { createLlmClient, type LlmClient } from "../llm/client";

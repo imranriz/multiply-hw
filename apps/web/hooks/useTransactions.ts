@@ -1,4 +1,9 @@
 "use client";
+/**
+ * Table rows for the current filter. Refetches when the filter changes or a
+ * new transaction is broadcast, so filtering and sorting stay on the server
+ * and the browser holds no duplicate filter logic.
+ */
 import type { Transaction, TransactionFilters } from "@multiply/shared";
 import { useEffect, useState } from "react";
 import { trpc } from "@/lib/trpc";

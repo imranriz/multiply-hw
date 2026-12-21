@@ -1,4 +1,9 @@
-const MINOR_PER_MAJOR = 100; // all supported currencies have 2 decimals
+/**
+ * Money: amounts are stored as integer cents, never floats, so totals add up
+ * exactly. This is the only file that converts between dollars and cents.
+ * Scope is USD only; multi-currency would add a rate table here.
+ */
+const MINOR_PER_MAJOR = 100; // USD has 2 decimals
 
 // User input (19.99) to stored integer cents (1999).
 export function toMinorUnits(amount: number): number {

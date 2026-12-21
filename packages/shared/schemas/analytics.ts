@@ -1,3 +1,4 @@
+// The analytics snapshot pushed to every client. All amounts are USD cents.
 import { z } from "zod";
 import { Region } from "./transaction";
 

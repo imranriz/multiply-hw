@@ -1,3 +1,9 @@
+/**
+ * Live stream (tRPC subscription over SSE): one connection per browser tab.
+ * Sends the current snapshot on connect, then every bus event in order.
+ * SSE fits because data only flows server to client, and browsers reconnect
+ * automatically.
+ */
 import type { AppEvent } from "@multiply/shared";
 import { currentSnapshot } from "../analytics/service";
 import { eventBus } from "../events/bus";

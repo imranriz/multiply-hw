@@ -1,3 +1,9 @@
+/**
+ * Agent contracts shared by API and web.
+ * The LLM fills QueryIntent with raw mentions (the user's words); code turns
+ * them into ResolvedFilters with a score; the policy wraps them in an
+ * Interpretation with an action (run, flag, ask).
+ */
 import { z } from "zod";
 
 export const FilterField = z.enum(["salesRep", "region", "customerName", "currency"]);

@@ -1,3 +1,11 @@
+/**
+ * Resolver: turns the words the user typed ("john", "west coast") into values
+ * that actually exist in the data ("John Smith", "West"). Code only, no LLM.
+ *
+ * Matching is tiered on purpose (exact, token, contains, prefix, typo) rather
+ * than one fuzzy number: each tier maps to a confidence action and can be
+ * explained to the user ("matched first name"). Scores live in config.ts.
+ */
 import {
 	type Candidate,
 	CurrencyCode,

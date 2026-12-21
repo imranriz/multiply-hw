@@ -1,4 +1,5 @@
 "use client";
+// Latest server-computed snapshot. The browser never recomputes analytics.
 import type { AnalyticsSnapshot } from "@multiply/shared";
 import { useState } from "react";
 import { useLiveEvents } from "./useLiveEvents";

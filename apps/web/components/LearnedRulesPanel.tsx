@@ -27,7 +27,7 @@ export function LearnedRulesPanel({ refreshKey }: { refreshKey: number }) {
 				{rules.map((rule) => (
 					<li key={rule.id} className={`flex justify-between ${rule.retired ? "opacity-40" : ""}`}>
 						<span>
-							"{rule.phrase}" → {rule.value}
+							"{rule.phrase}" means {rule.value}
 							<span className="ml-2 text-xs text-muted">
 								trust {Math.round(rule.trust * 100)}%, used {rule.timesApplied}
 								{rule.retired && ", retired"}

@@ -1,4 +1,10 @@
 "use client";
+/**
+ * One live SSE connection per tab, shared by every hook that needs events.
+ * Hooks register a listener; the connection opens with the first listener and
+ * closes with the last. The latest snapshot is replayed to late subscribers so
+ * a component that mounts later still has data.
+ */
 import type { AnalyticsUpdatedEvent, AppEvent } from "@multiply/shared";
 import { useEffect, useRef } from "react";
 import { trpc } from "@/lib/trpc";

@@ -1,3 +1,13 @@
+/**
+ * Seed: runs once, when the transactions table is empty.
+ *   1. The LLM invents a plausible "sales world" (reps, regions, customers,
+ *      typical deal sizes). It is cached in sales-world.json and committed,
+ *      so reviewers get the same data without an API call.
+ *   2. Code generates ~500 transactions from that world with a fixed random
+ *      seed, so rows are reproducible.
+ * Ambiguity is planted on purpose (two reps named John; "Westfield Corp" next
+ * to the "West" region) to exercise the agent's confidence and learning.
+ */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Region } from "@multiply/shared";
