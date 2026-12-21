@@ -44,6 +44,7 @@ export const Interpretation = z.object({
   filters: z.array(ResolvedFilter),
   action: AgentAction,
   summary: z.string(),                // "Reading as: Region = West"
+  confidence: z.number().min(0).max(1), // weakest filter's score
 });
 export type Interpretation = z.infer<typeof Interpretation>;
 

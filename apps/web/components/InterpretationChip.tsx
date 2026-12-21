@@ -10,6 +10,9 @@ export function InterpretationChip({ interpretation }: { interpretation: Interpr
   return (
     <div className={`mb-1 rounded border px-2 py-1 text-xs ${STYLES[interpretation.action]}`}>
       {interpretation.summary}
+      <span className="ml-2 font-semibold">
+        {Math.round(interpretation.confidence * 100)}%
+      </span>
     </div>
   );
 }

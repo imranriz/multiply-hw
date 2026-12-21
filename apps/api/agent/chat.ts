@@ -32,7 +32,8 @@ function optionsFor(filters: ResolvedFilter[]): ClarificationOption[] {
 function respond(sessionId: string, intent: QueryIntent, filters: ResolvedFilter[]): ChatReply {
   const action = decideAction(filters);
   const summary = explainConfidence(filters);
-  const interpretation: Interpretation = { filters, action, summary };
+  const confidence = filters.length === 0 ? 1 : Math.min(...filters.map(scoreFilter));
+  const interpretation: Interpretation = { filters, action, summary, confidence };
   sessions.set(sessionId, { intent, filters, summary });
 
   if (action === "ask") {
