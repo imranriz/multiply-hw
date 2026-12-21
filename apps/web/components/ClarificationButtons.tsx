@@ -11,6 +11,7 @@ export function ClarificationButtons({
 		<div className="mt-2 flex flex-wrap gap-2">
 			{options.map((option) => (
 				<button
+					type="button"
 					key={`${option.field}:${option.value}`}
 					onClick={() => onChoose(option)}
 					className="rounded-[10px] border border-ink bg-white px-3 py-1 text-xs font-medium text-ink hover:bg-ink hover:text-white"

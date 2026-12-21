@@ -7,9 +7,10 @@ type Rule = Awaited<ReturnType<typeof trpc.chat.learnedRules.query>>[number];
 export function LearnedRulesPanel({ refreshKey }: { refreshKey: number }) {
 	const [rules, setRules] = useState<Rule[]>([]);
 	const load = () => trpc.chat.learnedRules.query().then(setRules);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: refreshKey is a reload trigger; `load` changes every render
 	useEffect(() => {
 		load();
-	}, [load]);
+	}, [refreshKey]);
 
 	async function remove(id: number) {
 		await trpc.chat.deleteRule.mutate(id);
@@ -32,7 +33,7 @@ export function LearnedRulesPanel({ refreshKey }: { refreshKey: number }) {
 								{rule.retired && ", retired"}
 							</span>
 						</span>
-						<button onClick={() => remove(rule.id)} className="text-xs text-red-600">
+						<button type="button" onClick={() => remove(rule.id)} className="text-xs text-red-600">
 							delete
 						</button>
 					</li>

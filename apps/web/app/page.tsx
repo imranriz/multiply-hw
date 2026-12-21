@@ -57,7 +57,7 @@ export default function DashboardPage() {
 						<div className="flex items-center justify-between">
 							<h2 className="font-display text-2xl">Transactions</h2>
 							{isFiltered && (
-								<button onClick={() => setFilter({})} className="btn-secondary">
+								<button type="button" onClick={() => setFilter({})} className="btn-secondary">
 									Clear filter
 								</button>
 							)}

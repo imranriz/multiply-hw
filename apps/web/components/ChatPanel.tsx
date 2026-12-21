@@ -17,12 +17,13 @@ export function ChatPanel({
 	const [text, setText] = useState("");
 	const list = useRef<HTMLDivElement>(null);
 	// scroll only the message list, never the whole page
+	// biome-ignore lint/correctness/useExhaustiveDependencies: messages and pending are scroll triggers
 	useEffect(() => {
 		list.current?.scrollTo({
 			top: list.current.scrollHeight,
 			behavior: "smooth",
 		});
-	}, []);
+	}, [messages, pending]);
 
 	function submit(event: React.FormEvent) {
 		event.preventDefault();
@@ -51,7 +52,7 @@ export function ChatPanel({
 					placeholder="Ask about transactions"
 					className="flex-1 rounded-[10px] border border-line px-3 py-2 text-sm outline-none focus:border-ink"
 				/>
-				<button className="btn-primary" disabled={pending}>
+				<button type="submit" className="btn-primary" disabled={pending}>
 					Send
 				</button>
 			</form>

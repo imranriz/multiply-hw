@@ -32,35 +32,37 @@ export function NewTransactionForm() {
 
 	return (
 		<form onSubmit={handleSubmit} className="card space-y-4 p-6">
-			<div>
-				<label className={label}>Customer name</label>
+			<label className="block">
+				<span className={label}>Customer name</span>
 				<input name="customerName" className={input} />
-			</div>
+			</label>
 			<div className="grid grid-cols-2 gap-3">
-				<div>
-					<label className={label}>Amount</label>
+				<label className="block">
+					<span className={label}>Amount</span>
 					<input name="amount" type="number" step="0.01" className={input} />
-				</div>
-				<div>
-					<label className={label}>Currency</label>
+				</label>
+				<label className="block">
+					<span className={label}>Currency</span>
 					<select name="currency" className={input}>
 						<option>USD</option>
 					</select>
-				</div>
+				</label>
 			</div>
-			<div>
-				<label className={label}>Region</label>
+			<label className="block">
+				<span className={label}>Region</span>
 				<select name="region" className={input}>
 					{Region.options.map((r) => (
 						<option key={r}>{r}</option>
 					))}
 				</select>
-			</div>
-			<div>
-				<label className={label}>Sales representative</label>
+			</label>
+			<label className="block">
+				<span className={label}>Sales representative</span>
 				<input name="salesRep" className={input} />
-			</div>
-			<button className="btn-primary w-full">Create transaction</button>
+			</label>
+			<button type="submit" className="btn-primary w-full">
+				Create transaction
+			</button>
 			{message && <p className="text-sm text-muted">{message}</p>}
 		</form>
 	);
