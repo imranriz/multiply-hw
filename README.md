@@ -187,7 +187,7 @@ An alert goes out only if every rule passes (`DRIFT_RULES` in `config.ts`):
 | Clear outlier  | robust z-score of 2.5 or more (median, MAD) | separates real outliers from normal spread |
 | Not repetitive | one alert per region per 2 minutes          | avoids alert fatigue                       |
 
-- Median and MAD, because deal sizes are skewed and one old giant deal would
+- Median and Middle distance
   hide the next outlier.
 - Last 10 deals, because one deal can't move a 125-deal average by 10%.
 - Code decides; the LLM only words the sentence, with a template if it fails.
@@ -215,7 +215,7 @@ Ambiguity is planted on purpose (two Johns; "Westfield Corp" next to "West").
 | Validation   | one shared zod schema per contract | separate types per layer       | form, API and LLM output checked the same |
 | Interfaces   | only `EventBus` and `LlmClient`    | repository layer, DI container | the two parts likely to be swapped        |
 
-## One thing the agent got wrong
+## Eval fixes
 
 The first eval run scored 18/20. "west region" was flagged instead of run (the
 extra word "region" made it a partial match), and "golden gate deals" found
@@ -254,10 +254,3 @@ with the reasoning, and I wrote, ran and checked everything.
 - A confirmed-examples table with embeddings for unusual phrasings.
 - Aggregate intents (group by rep, region, month).
 
-## Points to focus on in the review
-
-1. `agent/resolve.ts` and `agent/confidence.ts`: word to value, and run/flag/ask.
-2. `agent/memory.ts`: rule validation, trust and retirement.
-3. `monitor/drift.ts`: the alert rules; code decides, the LLM only words it.
-4. `config.ts`: every threshold in one place, each with its reason.
-5. Event flow: publish after commit, one SSE stream, one shared connection per tab.
